@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find Your Best Credit Card | BON</title>
+  <meta name="description" content="Answer a few questions and generate a perfect CredGPT prompt for a tailored credit card recommendation." />
+  <style>
+    :root{
+      --bg:#0b0f14; --panel:#111827; --muted:#94a3b8;
+      --text:#e5e7eb; --brand:#22d3ee; --brand2:#60a5fa; --ok:#22c55e;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#0b0f14, #0b1220);color:var(--text);font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+    .wrap{max-width:860px;margin:40px auto;padding:24px}
+    .head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 8px 30px rgba(96,165,250,.25)}
+    h1{font-size:28px;margin:0}
+    .sub{color:var(--muted);margin:6px 0 22px}
+    .card{background:rgba(17,24,39,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+    fieldset{border:none;margin:0;padding:0}
+    legend{font-weight:600;margin-bottom:10px}
+    label{display:flex;gap:10px;align-items:center;margin:6px 0}
+    input[type="text"]{width:100%;background:#0b1220;border:1px solid rgba(255,255,255,.08);color:var(--text);padding:10px 12px;border-radius:10px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width:720px){.row{grid-template-columns:1fr}}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,var(--brand),var(--brand2));color:#041014;font-weight:700;cursor:pointer}
+    .btn.secondary{background:#0b1220;color:var(--text)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    textarea{width:100%;min-height:180px;border-radius:12px;padding:12px 14px;background:#0b1220;color:var(--text);border:1px solid rgba(255,255,255,.12)}
+    small{color:var(--muted)}
+    .hint{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+    .success{color:var(--ok);font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="logo"></div>
+      <div>
+        <h1>Get your best-fit credit card</h1>
+        <div class="sub">Answer a few questions → we build a perfect <strong>CredGPT</strong> prompt → copy & ask for tailored recommendations.</div>
+      </div>
+    </div>
+
+    <form id="quizForm" class="card" autocomplete="on">
+      <!-- 1. Credit Score / History -->
+      <fieldset class="card">
+        <legend>1) Your Credit Score / History</legend>
+        <div class="row">
+          <label><input type="radio" name="creditScore" value="750+ (Excellent)">750+ (Excellent)</label>
+          <label><input type="radio" name="creditScore" value="700–749 (Good)">700–749 (Good)</label>
+          <label><input type="radio" name="creditScore" value="650–699 (Fair)">650–699 (Fair)</label>
+          <label><input type="radio" name="creditScore" value="600–649 (Poor)">600–649 (Poor)</label>
+          <label><input type="radio" name="creditScore" value="Below 600 (Very Poor)">Below 600 (Very Poor)</label>
+          <label><input type="radio" name="creditScore" value="I’m not sure / Never had a credit card">I’m not sure / Never had a card</label>
+        </div>
+        <div class="row">
+          <div>
+            <small>Other</small>
+            <input type="text" name="creditScore-other" placeholder='e.g., "New to credit", "Thin file", "Authorized user only"'>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2. Monthly Spending -->
+      <fieldset class="card">
+        <legend>2) Monthly Spending (select all that apply)</legend>
+        <div class="row">
+          <label><input type="checkbox" name="spending" value="Groceries & supermarkets">Groceries & supermarkets</label>
+          <label><input type="checkbox" name="spending" value="Gas & transportation">Gas & transportation</label>
+          <label><input type="checkbox" name="spending" value="Dining & restaurants">Dining & restaurants</label>
+          <label><input type="checkbox" name="spending" value="Travel & hotels">Travel & hotels</label>
+          <label><input type="checkbox" name="spending" value="Online shopping">Online shopping</label>
+          <label><input type="checkbox" name="spending" value="Entertainment & subscriptions">Entertainment & subscriptions</label>
+          <label><input type="checkbox" name="spending" value="Utilities & bills">Utilities & bills</label>
+        </div>
+        <div class="row">
+          <div>
+            <small>Other</small>
+            <input type="text" name="spending-other" placeholder="e.g., pharmacies, wholesale clubs">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 3. Financial Goals -->
+      <fieldset class="card">
+        <legend>3) Financial Goals (select all that apply)</legend>
+        <div class="row">
+          <label><input type="checkbox" name="goals" value="Maximize cash back">Maximize cash back</label>
+          <label><input type="checkbox" name="goals" value="Earn travel points or miles">Earn travel points/miles</label>
+          <label><input type="checkbox" name="goals" value="Pay off debt faster">Pay off debt faster</label>
+          <label><input type="checkbox" name="goals" value="Get a 0% APR offer for a big purchase">0% APR offer</label>
+          <label><input type="checkbox" name="goals" value="Build or rebuild credit">Build or rebuild credit</label>
+          <label><input type="checkbox" name="goals" value="Avoid annual fees">Avoid annual fees</label>
+        </div>
+        <div class="row">
+          <div>
+            <small>Other</small>
+            <input type="text" name="goals-other" placeholder="e.g., lounge access, partner perks">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. Income & Debt -->
+      <fieldset class="card">
+        <legend>4) Income & Debt</legend>
+        <div class="row">
+          <label><input type="radio" name="incomeDebt" value="Stable income, low or no debt">Stable income, low/no debt</label>
+          <label><input type="radio" name="incomeDebt" value="Stable income, moderate debt">Stable income, moderate debt</label>
+          <label><input type="radio" name="incomeDebt" value="Stable income, high debt">Stable income, high debt</label>
+          <label><input type="radio" name="incomeDebt" value="Variable income, low or no debt">Variable income, low/no debt</label>
+          <label><input type="radio" name="incomeDebt" value="Variable income, moderate/high debt">Variable income, moderate/high debt</label>
+        </div>
+        <div class="row">
+          <div>
+            <small>Other</small>
+            <input type="text" name="incomeDebt-other" placeholder="Describe briefly">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 5. Existing Cards -->
+      <fieldset class="card">
+        <legend>5) Cards You Already Have</legend>
+        <input type="text" name="existingCards" placeholder="List card names (or 'none')">
+        <div class="row" style="margin-top:10px">
+          <div>
+            <small>Other details</small>
+            <input type="text" name="existingCards-other" placeholder="e.g., annual fees, issuer, closure plans">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 6. Usage -->
+      <fieldset class="card">
+        <legend>6) Planned Card Usage (select all that apply)</legend>
+        <div class="row">
+          <label><input type="checkbox" name="usage" value="Everyday spending">Everyday spending</label>
+          <label><input type="checkbox" name="usage" value="Travel expenses">Travel expenses</label>
+          <label><input type="checkbox" name="usage" value="Online shopping">Online shopping</label>
+          <label><input type="checkbox" name="usage" value="Large one-time purchase">Large one-time purchase</label>
+          <label><input type="checkbox" name="usage" value="Bills & subscriptions">Bills & subscriptions</label>
+          <label><input type="checkbox" name="usage" value="Emergencies only">Emergencies only</label>
+        </div>
+        <div class="row">
+          <div>
+            <small>Other</small>
+            <input type="text" name="usage-other" placeholder="Describe briefly">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 7. Timeline -->
+      <fieldset class="card">
+        <legend>7) Spending Timeline</legend>
+        <div class="row">
+          <label><input type="radio" name="timeline" value="Short-term (trip or purchase)">Short-term (trip or purchase)</label>
+          <label><input type="radio" name="timeline" value="Long-term (build credit / ongoing rewards)">Long-term (build credit / ongoing rewards)</label>
+          <label><input type="radio" name="timeline" value="I’m not sure">I’m not sure</label>
+        </div>
+        <div class="row">
+          <div>
+            <small>Other</small>
+            <input type="text" name="timeline-other" placeholder="Describe briefly">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn" type="submit">Generate CredGPT Prompt</button>
+        <button class="btn secondary" id="copyPromptBtn" type="button">Copy Prompt</button>
+        <a class="btn secondary" href="https://boncredit.ai/" target="_blank" rel="noopener">Open CredGPT</a>
+      </div>
+      <div class="hint" style="margin-top:6px">
+        <span>Tip:</span><small>Click “Generate” → “Copy Prompt” → paste into CredGPT at boncredit.ai.</small>
+      </div>
+    </form>
+
+    <div class="card">
+      <legend style="font-weight:600;margin-bottom:8px">Your CredGPT Prompt</legend>
+      <textarea id="promptOutput" placeholder="Your CredGPT prompt will appear here..."></textarea>
+      <div class="hint" id="copyStatus" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- Prompt builder script -->
+  <script>
+  (function () {
+    function getSingle(name){
+      const el = document.querySelector(`[name="${name}"]:checked`);
+      return el ? el.value.trim() : "";
+    }
+    function getMulti(name){
+      const boxes = [...document.querySelectorAll(`[name="${name}"]`)]
+        .filter(el => el.type === "checkbox" && el.checked)
+        .map(el => el.value.trim());
+      if (boxes.length) return boxes;
+      const select = document.querySelector(`[name="${name}"]`);
+      if (select && select.tagName === "SELECT"){
+        return [...select.selectedOptions].map(o => o.value.trim());
+      }
+      return [];
+    }
+    function getFreeText(name){
+      const el = document.querySelector(`[name="${name}"]`);
+      return el ? el.value.trim() : "";
+    }
+    function withOther(listOrString, otherValue){
+      const cleanOther = (otherValue || "").trim();
+      if (!cleanOther) return listOrString;
+      if (Array.isArray(listOrString)) return [...listOrString, `Other: ${cleanOther}`];
+      const base = listOrString ? listOrString : "";
+      return base ? `${base}; Other: ${cleanOther}` : `Other: ${cleanOther}`;
+    }
+    function formatLine(label, value){
+      if (Array.isArray(value)) value = value.join(", ");
+      return `**${label}:** ${value || "N/A"}`;
+    }
+    function buildPrompt(data){
+      return [
+        "I want you to recommend the best credit card(s) for my situation based on the following details. Use this information to match me with cards that fit my needs, reward my actual spending, and meet my eligibility requirements.",
+        "",
+        formatLine("Credit Score / History", data.creditScore),
+        formatLine("Monthly Spending Habits", data.spending),
+        formatLine("Financial Goals", data.goals),
+        formatLine("Income & Debt Situation", data.incomeDebt),
+        formatLine("Cards I Already Have", data.existingCards),
+        formatLine("Planned Card Usage", data.usage),
+        formatLine("Spending Timeline", data.timeline),
+        "",
+        "Consider my goals, spending categories, and eligibility to find the most suitable card. Explain WHY you’re recommending it and how it aligns with my needs. If multiple options fit, rank them from best to worst.",
+        "If you need more information to give a precise recommendation, ask follow-up questions first."
+      ].join("\n");
+    }
+
+    document.addEventListener("DOMContentLoaded", function(){
+      const form = document.getElementById("quizForm");
+      const out = document.getElementById("promptOutput");
+      const copyBtn = document.getElementById("copyPromptBtn");
+      const copyStatus = document.getElementById("copyStatus");
+
+      if (!form) return;
+
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        const creditScore = withOther(getSingle("creditScore"), getFreeText("creditScore-other"));
+        const spending    = withOther(getMulti("spending"), getFreeText("spending-other"));
+        const goals       = withOther(getMulti("goals"), getFreeText("goals-other"));
+        const incomeDebt  = withOther(getSingle("incomeDebt"), getFreeText("incomeDebt-other"));
+
+        let existingCards = getFreeText("existingCards");
+        if (!existingCards){
+          const radioVal = getSingle("existingCards");
+          const multiVal = getMulti("existingCards");
+          existingCards = (multiVal.length ? multiVal : radioVal).toString();
+        }
+        existingCards = withOther(existingCards, getFreeText("existingCards-other"));
+
+        const usage    = withOther(getMulti("usage"), getFreeText("usage-other"));
+        const timeline = withOther(getSingle("timeline"), getFreeText("timeline-other"));
+
+        const prompt = buildPrompt({ creditScore, spending, goals, incomeDebt, existingCards, usage, timeline });
+        if (out){
+          out.value = prompt;
+          out.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      if (copyBtn && out){
+        copyBtn.addEventListener("click", async () => {
+          try{
+            await navigator.clipboard.writeText(out.value || "");
+            if (copyStatus){ copyStatus.textContent = "Copied to clipboard."; copyStatus.className = "hint success"; }
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy Prompt";
+              if (copyStatus){ copyStatus.textContent = ""; copyStatus.className = "hint"; }
+            }, 1200);
+          } catch {
+            if (copyStatus) copyStatus.textContent = "Copy failed. Select & Cmd/Ctrl+C.";
+          }
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
